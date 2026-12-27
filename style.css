@@ -93,6 +93,10 @@ nav a:hover {
     margin: auto;
 }
 
+.hero p a {
+    color: #58a6ff;
+}
+
 .button {
     display: inline-block;
     margin-top: 40px;
