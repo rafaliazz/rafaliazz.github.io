@@ -130,7 +130,7 @@
                 <ul>
                     <li>Distilled StackRabbit, a search-based NES Tetris AI, into a CNN that scores every legal placement in a single forward pass.</li>
                     <li>Generated 1M+ teacher-labelled positions and used DAgger to fix distribution shift in closed-loop play.</li>
-                    <li>Beats StackRabbit's no-search evaluator on hard positions (<strong>54% vs 22%</strong>) and survives <strong>28% longer</strong> in full games.</li>
+                    <li>Against StackRabbit's no-search evaluator on held-out data: <strong>+7.4 points</strong> move agreement and <strong>42% more lines</strong> per game. My own search built on these networks plays level with live StackRabbit.</li>
                 </ul>
 
                 <div class="tags"><span>PyTorch</span><span>C++17</span><span>Docker</span><span>Knowledge Distillation</span></div>
