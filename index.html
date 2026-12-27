@@ -20,6 +20,8 @@
             <nav>
                 <a href="#about">About</a>
                 <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
                 <a href="blog.html">Blog</a>
                 <a href="/learning-radar/">Radar</a>
                 <a href="#contact">Contact</a>
@@ -40,10 +42,10 @@
         <h2>Data Science • AI • Software Engineering</h2>
 
         <p>
-            Building intelligent systems with a focus on AI.
+            Machine Learning Engineer bridging the gap between state-of-the-art AI research and production systems.
         </p>
         <p>
-            Check out my <a href="blog.html">blog</a>!
+            Check out my <a href="blog.html">blog</a> and what I'm learning on my <a href="/learning-radar/">radar</a>!
         </p>
 
     </section>
@@ -53,12 +55,15 @@
         <h2>About Me</h2>
 
         <p>
-            I'm a data science graduate with expertise in AI and software engineering.
-            I graduated from Maastricht University in Data Science and AI.
-            I have extensive research experience in building recommendation systems and medical
-            computer vision systems.
-            I currently work as a Machine Learning Engineer at Media Info Grup Indonesia,
-            where I build AI systems for various applications, particularly for media analysis.
+            I'm a Machine Learning Engineer at Media Info Grup Indonesia, where I turn AI research into
+            systems people actually use: document intelligence, OCR, computer vision, and the infrastructure that serves them.
+            I like owning the whole pipeline, from data processing and fine-tuning to evaluation, deployment and inference serving,
+            with a strong software engineering foundation around it: APIs, containers, CI/CD and front-end work.
+        </p>
+
+        <p>
+            I graduated in Data Science and Artificial Intelligence from Maastricht University, where I did research on
+            recommendation systems and computational pathology. Most of what I build lives in open-source and self-hosted environments.
         </p>
 
     </section>
@@ -71,41 +76,180 @@
 
             <h3>Machine Learning Engineer</h3>
 
-            <p>Media Info Grup Indonesia</p>
+            <p>Media Info Grup Indonesia · Jun 2026 – Present · Jakarta</p>
 
             <ul>
-                <li>Still creating magic here.</li>
-                <li>Currently focused on building a fully canonicalized graph knowledge base for RAG systems.</li>
-                <li>Also focused on developing computer vision systems.</li>
+                <li>Built an end-to-end, multi-model document intelligence pipeline that turned manual media clipping into a machine-assisted review process:
+                    fine-tuned PaddleOCR's layout detection on in-house annotated data, with LightGBM models for article grouping and reading-order reconstruction,
+                    served through Ray Serve and orchestrated with Temporal.</li>
+                <li>Built an OCR and machine translation pipeline that extracts and translates Chinese-language print media into English.</li>
+                <li>Designed a computer vision pipeline that detects and tracks client logos across football video-on-demand.
+                    One class-agnostic detector plus OCR filtering serves every client; production deployment is underway.</li>
+                <li>Developed and deployed a self-hosted annotation platform used by 15+ in-house annotators (Django, React, PostgreSQL, Redis).</li>
+                <li>Migrated a legacy application from Docker Compose to Kubernetes with Helm charts from OCI registries, with under one hour of downtime.</li>
+                <li>Centralized model serving on Ray Serve with GitLab Model Registry, and built the testing environment (Pytest, Hypothesis) and GitLab CI/CD pipelines around it.</li>
+            </ul>
+
+            <div class="tags">
+                <span>Python</span><span>PyTorch</span><span>PaddleOCR</span><span>GLiNER</span><span>Ray</span><span>Temporal</span>
+                <span>FastAPI</span><span>Django</span><span>React</span><span>PostgreSQL</span><span>Kubernetes</span><span>MCP</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <h2>Projects</h2>
+
+        <div class="projects">
+
+            <div class="card">
+
+                <h3><a href="https://github.com/rafaliazz/colonycount" target="_blank" rel="noopener noreferrer">colonycount ↗</a></h3>
+
+                <p>Open-source, offline bacterial colony counter for agar plate photos.</p>
+
+                <ul>
+                    <li><strong>1.06%</strong> median counting error on a held-out test set, vs 10.1% for OpenCFU.</li>
+                    <li>Python package, CLI and napari plugin with an ONNX pipeline and swappable detectors (RF-DETR, YOLOX).</li>
+                    <li>Fully offline after first use, with SHA-256-verified model downloads and CI across Linux, Windows and macOS.</li>
+                </ul>
+
+                <div class="tags"><span>PyTorch</span><span>ONNX Runtime</span><span>OpenCV</span><span>RF-DETR</span><span>napari</span></div>
+
+            </div>
+
+            <div class="card">
+
+                <h3><a href="https://github.com/rafaliazz/StackKit-Net" target="_blank" rel="noopener noreferrer">StackKit-Net ↗</a></h3>
+
+                <p>Distilling a search-based Tetris AI into one neural network.</p>
+
+                <ul>
+                    <li>Distilled StackRabbit, a search-based NES Tetris AI, into a CNN that scores every legal placement in a single forward pass.</li>
+                    <li>Generated 1M+ teacher-labelled positions and used DAgger to fix distribution shift in closed-loop play.</li>
+                    <li>Beats StackRabbit's no-search evaluator on hard positions (<strong>54% vs 22%</strong>) and survives <strong>28% longer</strong> in full games.</li>
+                </ul>
+
+                <div class="tags"><span>PyTorch</span><span>C++17</span><span>Docker</span><span>Knowledge Distillation</span></div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Computational Pathology</h3>
+
+                <p>Bachelor's thesis · Maastricht University Medical Centre+</p>
+
+                <ul>
+                    <li>Extracted latent features from 823 unlabeled cardiac whole-slide images, processed into 650,000+ patches.</li>
+                    <li>Compared pathology foundation models (CTransPath, UNI, CONCH) and developed an unsupervised-inspired method for evaluating embedding quality.</li>
+                    <li>Thesis grade: <strong>8.0/10</strong>.</li>
+                </ul>
+
+                <div class="tags"><span>PyTorch</span><span>Computer Vision</span><span>Digital Pathology</span></div>
+
+            </div>
+
+            <div class="card">
+
+                <h3><a href="/learning-radar/">Learning Radar ↗</a></h3>
+
+                <p>What I'm learning, in the style of the Thoughtworks Technology Radar.</p>
+
+                <ul>
+                    <li>A zero-dependency web app: plain HTML and JavaScript, rendered from a CSV.</li>
+                    <li>A local editor for adding entries, published read-only on GitHub Pages.</li>
+                </ul>
+
+                <div class="tags"><span>JavaScript</span><span>SVG</span><span>Node.js</span></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="education">
+
+        <h2>Education</h2>
+
+        <div class="card">
+
+            <h3>BSc Data Science and Artificial Intelligence</h3>
+
+            <p>Maastricht University · Aug 2021 – Jul 2024</p>
+
+            <ul>
+                <li>GPA 7.85/10 on the Dutch scale, equivalent to 3.85/4.00.</li>
+                <li>Selected for the one-year MaRBLe Honours research programme: researched recommendation systems for the Ludii General Game System and presented the findings.</li>
+                <li>Thesis: <em>Unlocking Your Heart's Secrets: The Extraction of Latent Features from Heart Histopathological Images</em> (8.0/10).</li>
             </ul>
 
         </div>
 
         <div class="card">
 
-            <h3>Bachelor's Thesis Research</h3>
+            <h3>AI and Machine Learning Bootcamp</h3>
 
-            <p>Maastricht University Medical Centre+</p>
+            <p>Dibimbing · Sep 2025 – Mar 2026</p>
 
             <ul>
-                <li>Analyzed whole-slide histopathology images using state-of-the-art deep learning models.</li>
-                <li>Developed a new unsupervised learning-inspired method of evaluating embedding quality.</li>
-                <li>Graduated with a thesis grade of 8.0.</li>
+                <li>Final score 95.14/100 (A+), 2nd Runner-Up MVP.</li>
+                <li>Statistical modeling, supervised and unsupervised learning, NLP, computer vision and RAG.</li>
             </ul>
 
         </div>
 
-        <div class="card">
+    </section>
 
-            <h3>MARBLE Honours Programme – Recommendation Systems Research</h3>
+    <section id="skills">
 
-            <p>Maastricht University</p>
+        <h2>Skills</h2>
 
-            <ul>
-                <li>Conducted undergraduate research on recommendation systems for the LUDII General Game System.</li>
-                <li>Explored data-driven approaches for personalized recommendations.</li>
-                <li>Presented research findings in an academic setting while collaborating with faculty and fellow students.</li>
-            </ul>
+        <div class="skills">
+
+            <div>
+                <h3>Machine Learning</h3>
+                <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>Transformers</span><span>LLMs</span><span>GLiNER</span><span>NER</span><span>Model Evaluation</span></div>
+            </div>
+
+            <div>
+                <h3>Computer Vision</h3>
+                <div class="tags"><span>OpenCV</span><span>PaddleOCR</span><span>EasyOCR</span><span>Donut</span><span>RT-DETR</span><span>YOLO</span><span>Document AI</span><span>Segmentation</span></div>
+            </div>
+
+            <div>
+                <h3>LLM &amp; Retrieval</h3>
+                <div class="tags"><span>RAG</span><span>GraphRAG</span><span>Knowledge Graphs</span><span>Entity Linking</span><span>MCP</span><span>Agentic Workflows</span></div>
+            </div>
+
+            <div>
+                <h3>Backend &amp; Distributed</h3>
+                <div class="tags"><span>FastAPI</span><span>Django</span><span>Flask</span><span>.NET</span><span>Celery</span><span>Temporal</span><span>Ray</span><span>REST APIs</span></div>
+            </div>
+
+            <div>
+                <h3>Data</h3>
+                <div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Pandas</span><span>NumPy</span><span>SQL</span></div>
+            </div>
+
+            <div>
+                <h3>MLOps &amp; Engineering</h3>
+                <div class="tags"><span>Docker</span><span>Podman</span><span>Kubernetes</span><span>Helm</span><span>MLflow</span><span>CI/CD</span><span>Pytest</span><span>Linux</span></div>
+            </div>
+
+            <div>
+                <h3>Programming Languages</h3>
+                <div class="tags"><span>Python</span><span>Java</span><span>C#</span><span>SQL</span></div>
+            </div>
+
+            <div>
+                <h3>Spoken Languages</h3>
+                <div class="tags"><span>English (C2)</span><span>Indonesian (Fluent)</span></div>
+            </div>
 
         </div>
 
